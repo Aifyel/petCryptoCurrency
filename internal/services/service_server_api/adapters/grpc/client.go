@@ -45,7 +45,7 @@ func (c *Client) Fetch(ctx context.Context, currency []string) ([]entities.Curre
 		rates = append(rates, entities.CurrencyRate{
 			Currency:  rate.GetCurrency(),
 			Price:     rate.GetPrice(),
-			FetchedAt: rate.GetFetchedAt().AsTime().UTC(),
+			FetchedAt: rate.GetFetchedAt().AsTime().In(entities.UTCPlus3),
 		})
 	}
 

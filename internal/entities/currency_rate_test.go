@@ -41,8 +41,8 @@ func TestNewCurrencyRate(t *testing.T) {
 			if rate.Currency != tt.wantCurrency || rate.Price != tt.price {
 				t.Fatalf("NewCurrencyRate() = %#v, want currency %q and price %v", rate, tt.wantCurrency, tt.price)
 			}
-			if rate.FetchedAt.Location() != time.UTC || !rate.FetchedAt.Equal(fetchedAt) {
-				t.Fatalf("FetchedAt = %v, want %v in UTC", rate.FetchedAt, fetchedAt.UTC())
+			if rate.FetchedAt.Location() != UTCPlus3 || !rate.FetchedAt.Equal(fetchedAt) {
+				t.Fatalf("FetchedAt = %v, want %v in UTC+3", rate.FetchedAt, fetchedAt.In(UTCPlus3))
 			}
 		})
 	}

@@ -82,6 +82,7 @@ func (u *UpdateService) Execute(ctx context.Context) error {
 				log.Printf("%v\n", logErr)
 				continue
 			}
+			rate.FetchedAt = rate.FetchedAt.In(entities.UTCPlus3)
 
 			log.Printf("updater successfully unmarshaled rate: %+v", rate)
 

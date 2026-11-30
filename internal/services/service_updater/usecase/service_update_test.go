@@ -138,7 +138,7 @@ func TestUpdateServiceFlush(t *testing.T) {
 
 func TestUpdateServiceExecuteFlushesBatchAndIgnoresInvalidMessage(t *testing.T) {
 	const rateCount = maxSize
-	rateTime := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	rateTime := time.Date(2026, 1, 2, 3, 4, 5, 0, entities.UTCPlus3)
 	messages := []kafka.Message{{Topic: "rates.new", Value: []byte("not-json")}}
 	wantRates := make([]entities.CurrencyRate, 0, rateCount)
 	for i := 0; i < rateCount; i++ {

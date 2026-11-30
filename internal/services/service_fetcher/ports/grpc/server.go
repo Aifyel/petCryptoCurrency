@@ -22,7 +22,7 @@ type Server struct {
 }
 
 func NewServer(executor Executor, logger *zap.Logger) (*Server, error) {
-	if executor == nil {
+	if executor == Executor(nil) {
 		return nil, errors.Wrap(entities.ErrInvalidParams, "gRPC server: nil executor")
 	}
 

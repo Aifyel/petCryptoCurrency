@@ -155,7 +155,7 @@ func TestFetchServiceUpdateRates(t *testing.T) {
 }
 
 func TestFetchServiceFetchNewRates(t *testing.T) {
-	rateTime := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	rateTime := time.Date(2026, 1, 2, 3, 4, 5, 0, entities.UTCPlus3)
 	rates := []entities.CurrencyRate{{Currency: "bitcoin", Price: 100, FetchedAt: rateTime}, {Currency: "ethereum", Price: 200, FetchedAt: rateTime}}
 
 	t.Run("saves new currencies and publishes rates", func(t *testing.T) {

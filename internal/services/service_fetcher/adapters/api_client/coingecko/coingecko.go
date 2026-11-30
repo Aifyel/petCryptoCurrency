@@ -58,7 +58,7 @@ func (c *Client) Fetch(ctx context.Context, currencies []string) ([]entities.Cur
 	if elapsed < c.minInterval {
 		time.Sleep(c.minInterval - elapsed)
 	}
-	c.lastRequest = time.Now()
+	c.lastRequest = time.Now().In(entities.UTCPlus3)
 	c.mu.Unlock()
 
 	parsedURL, err := url.Parse(c.baseURL)
@@ -101,7 +101,7 @@ func (c *Client) Fetch(ctx context.Context, currencies []string) ([]entities.Cur
 			continue
 		}
 
-		rate, err := entities.NewCurrencyRate(id, price, time.Now().UTC())
+		rate, err := entities.NewCurrencyRate(id, price, time.Now().In(entities.UTCPlus3))
 		if err != nil {
 			c.logger.Error("coingecko: new currency rate failed",
 				zap.String("currency", id),

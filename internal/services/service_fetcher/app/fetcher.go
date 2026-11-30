@@ -108,7 +108,7 @@ func Run(ctx context.Context, cfg *config.Config) error {
 }
 
 func RunCron(ctx context.Context, service *usecase.FetchService) {
-	crn := cron.New(cron.WithLocation(time.UTC))
+	crn := cron.New(cron.WithLocation(entities.UTCPlus3))
 
 	updateFunc := func() {
 		logger.Log.Info("cron: updating rates started")

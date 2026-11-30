@@ -76,8 +76,8 @@ func TestClientFetch(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Fetch() error = %v", err)
 		}
-		if len(rates) != 1 || rates[0].Currency != "bitcoin" || rates[0].Price != 100 || !rates[0].FetchedAt.Equal(fetchedAt.UTC()) || rates[0].FetchedAt.Location() != time.UTC {
-			t.Fatalf("Fetch() rates = %#v, want bitcoin at %v UTC", rates, fetchedAt.UTC())
+		if len(rates) != 1 || rates[0].Currency != "bitcoin" || rates[0].Price != 100 || !rates[0].FetchedAt.Equal(fetchedAt) || rates[0].FetchedAt.Location() != entities.UTCPlus3 {
+			t.Fatalf("Fetch() rates = %#v, want bitcoin at %v UTC+3", rates, fetchedAt.In(entities.UTCPlus3))
 		}
 	})
 

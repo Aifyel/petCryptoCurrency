@@ -6,6 +6,8 @@ import (
 	"github.com/pkg/errors"
 )
 
+var UTCPlus3 = time.FixedZone("UTC+3", 3*60*60)
+
 type CurrencyRate struct {
 	Currency  string
 	Price     float64
@@ -23,6 +25,6 @@ func NewCurrencyRate(c string, p float64, t time.Time) (*CurrencyRate, error) {
 	return &CurrencyRate{
 		Currency:  c,
 		Price:     p,
-		FetchedAt: t.UTC(),
+		FetchedAt: t.In(UTCPlus3),
 	}, nil
 }

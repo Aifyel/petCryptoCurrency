@@ -37,7 +37,7 @@ func TestNewServerRejectsNilExecutor(t *testing.T) {
 }
 
 func TestServerFetchNewRates(t *testing.T) {
-	fetchedAt := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	fetchedAt := time.Date(2026, 1, 2, 3, 4, 5, 0, entities.UTCPlus3)
 	t.Run("converts fetched rates to protobuf response", func(t *testing.T) {
 		executor := &grpcTestExecutor{rates: []entities.CurrencyRate{{Currency: "bitcoin", Price: 100, FetchedAt: fetchedAt}}}
 		server, err := NewServer(executor, zap.NewNop())

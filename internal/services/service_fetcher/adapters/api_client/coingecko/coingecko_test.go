@@ -63,8 +63,8 @@ func TestClientFetch(t *testing.T) {
 		gotByCurrency := make(map[string]entities.CurrencyRate, len(got))
 		for _, rate := range got {
 			gotByCurrency[rate.Currency] = rate
-			if rate.FetchedAt.Location() != time.UTC {
-				t.Errorf("FetchedAt location = %v, want UTC", rate.FetchedAt.Location())
+			if rate.FetchedAt.Location() != entities.UTCPlus3 {
+				t.Errorf("FetchedAt location = %v, want UTC+3", rate.FetchedAt.Location())
 			}
 		}
 		if gotByCurrency["bitcoin"].Price != 100 || gotByCurrency["ethereum"].Price != 20 {
